@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Problem Solving Challenge</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Confetti container -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <span class="bracket">{</span>
+                    <span class="py">Py</span>
+                    <span class="bracket">}</span>
+                </div>
+            </div>
+            <h1 class="main-title">Python Problem Solving Challenge</h1>
+            <p class="subtitle">Test your Python skills with beginner-friendly coding problems</p>
+            
+            <div class="welcome-features">
+                <div class="feature">
+                    <div class="feature-icon">⏱️</div>
+                    <div class="feature-text">5 Minutes</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">8 Problems</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🏆</div>
+                    <div class="feature-text">Leaderboard</div>
+                </div>
+            </div>
+
+            <button id="start-btn" class="glow-button">
+                <span class="button-content">Start Challenge</span>
+                <span class="button-glow"></span>
+            </button>
+
+            <div class="leaderboard-preview" id="leaderboard-preview">
+                <h3>🏆 Top Players</h3>
+                <div id="preview-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge Screen -->
+    <div id="challenge-screen" class="screen">
+        <div class="challenge-container">
+            <!-- Header -->
+            <div class="challenge-header">
+                <div class="header-left">
+                    <button id="quit-btn" class="quit-button" title="Quit and go back">
+                        ← Quit
+                    </button>
+                    <div class="score-display">
+                        <span class="score-label">Score:</span>
+                        <span id="score" class="score-value">0</span>
+                    </div>
+                    <div class="problems-display">
+                        <span class="problems-label">Solved:</span>
+                        <span id="problems-solved" class="problems-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="timer-display">
+                    <div class="timer-icon">⏱️</div>
+                    <div id="timer" class="timer-value">05:00</div>
+                </div>
+            </div>
+
+            <!-- Problem Section -->
+            <div class="problem-section">
+                <div class="problem-header">
+                    <h2 id="problem-title" class="problem-title">Problem Title</h2>
+                    <div class="problem-difficulty">EASY</div>
+                </div>
+                
+                <div class="problem-description">
+                    <p id="problem-description">Problem description will appear here...</p>
+                </div>
+
+                <div class="problem-example">
+                    <div class="example-block">
+                        <div class="example-label">Example Input:</div>
+                        <code id="example-input" class="example-code">input</code>
+                    </div>
+                    <div class="example-block">
+                        <div class="example-label">Example Output:</div>
+                        <code id="example-output" class="example-code">output</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Editor -->
+            <div class="editor-section">
+                <div class="editor-header">
+                    <span class="editor-title">💻 Code Editor</span>
+                    <span class="editor-lang">Python</span>
+                </div>
+                <textarea id="code-editor" class="code-editor" spellcheck="false" placeholder="# Write your solution here..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="submit-btn" class="submit-button">
+                <span class="button-content">Submit Solution</span>
+            </button>
+
+            <!-- Result Message -->
+            <div id="result-message" class="result-message"></div>
+
+            <!-- Solution Display -->
+            <div id="solution-display" class="solution-display" style="display: none;">
+                <div class="solution-header">💡 Correct Solution:</div>
+                <pre id="solution-code" class="solution-code"></pre>
+                <button id="next-problem-btn" class="next-button">Next Problem →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="results-container">
+            <div class="results-icon">🎉</div>
+            <h1 class="results-title">Challenge Complete!</h1>
+            
+            <div class="final-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="final-score">0</div>
+                    <div class="stat-label">Total Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="final-problems">0</div>
+                    <div class="stat-label">Problems Solved</div>
+                </div>
+            </div>
+
+            <div class="name-input-section">
+                <label for="player-name">Enter your name for the leaderboard:</label>
+                <input type="text" id="player-name" placeholder="Your Name" maxlength="20">
+                <button id="submit-score-btn" class="glow-button">
+                    <span class="button-content">Submit Score</span>
+                </button>
+            </div>
+
+            <div class="leaderboard-section" id="leaderboard-section" style="display: none;">
+                <h2>🏆 Leaderboard</h2>
+                <div id="leaderboard-list"></div>
+            </div>
+
+            <div class="results-buttons">
+                <button id="restart-btn" class="restart-button">🔄 Play Again</button>
+                <button id="home-btn" class="home-button">🏠 Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./confetti.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
